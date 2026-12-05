@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trang giới thiệu bản thân của Nguyễn Xuân Trúc">
+  <title>Nguyễn Xuân Trúc | Character Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #8dbbd0; --deep: #315c70; --ink: #294554;
+      --pale: #eaf5f8; --white: #fbfeff; --line: #d4e8ef;
+      --muted: #688493; --pink: #e8b8c2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); font-family: "DM Sans", sans-serif;
+      background: linear-gradient(135deg,#eff8fa 0%,#dceef4 48%,#f7f4f2 100%);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; background: rgba(250,254,255,.88);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1120px; margin: auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { font-weight: 700; letter-spacing: .12em; color: var(--deep); font-size: .86rem; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 16px; }
+    .navlinks a { text-decoration: none; font-size: .85rem; color: var(--muted); }
+    .navlinks a:hover { color: var(--deep); }
+    .wrap { width: min(1080px, calc(100% - 36px)); margin: 34px auto 70px; }
+    .hero {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center;
+      padding: 34px; border: 1px solid rgba(255,255,255,.9); border-radius: 30px;
+      background: rgba(255,255,255,.72); box-shadow: 0 18px 55px rgba(69,119,140,.13);
+      overflow: hidden; position: relative;
+    }
+    .eyebrow { color: #7199aa; text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; font-weight: 700; }
+    h1,h2,h3 { font-family: "Playfair Display", Georgia, serif; }
+    h1 { font-size: clamp(2.5rem,6vw,4.7rem); line-height: 1.06; margin: 12px 0 14px; color: var(--deep); }
+    .hero p { color: var(--muted); max-width: 510px; }
+    .tagline { font-size: 1.04rem; }
+    .pillrow { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pill { padding: 7px 13px; border-radius: 30px; background: var(--pale); color: var(--deep); font-size: .8rem; }
+    .hero-photo { position: relative; max-width: 390px; justify-self: center; }
+    .hero-photo:before { content:""; position:absolute; inset: 18px -13px -13px 18px; border: 2px solid #b8d8e3; border-radius: 25px; transform: rotate(3deg); }
+    .hero-photo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 30%; border-radius: 22px; position: relative; box-shadow: 0 15px 35px #315c702b; }
+    .photo-note { text-align: right; color: var(--muted); font-size: .75rem; margin-top: 13px; }
+    .section { margin-top: 28px; padding: 30px; background: rgba(255,255,255,.78); border: 1px solid #fff; border-radius: 25px; box-shadow: 0 12px 35px rgba(69,119,140,.08); }
+    .section-head { display:flex; align-items:center; gap:12px; margin-bottom: 20px; }
+    .section-head .num { color: #7baabd; font-size:.76rem; letter-spacing:.15em; font-weight:700; }
+    h2 { margin:0; color:var(--deep); font-size:1.8rem; }
+    .grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:13px; }
+    .info { padding:14px 16px; border-radius:15px; background:#f1f8fa; border:1px solid #e2f0f4; }
+    .info small { display:block; color:var(--muted); font-size:.75rem; margin-bottom:3px; }
+    .info strong { color:var(--deep); font-weight:600; }
+    .two-col { display:grid; grid-template-columns: 1fr 1fr; gap:24px; }
+    .subcard { padding:20px; border-radius:18px; background:#f3f9fb; }
+    .subcard h3 { color:var(--deep); margin:0 0 10px; font-size:1.25rem; }
+    ul { margin:8px 0 0; padding-left:20px; }
+    li { margin:5px 0; }
+    .quote {
+      padding: 22px 24px; border-left: 4px solid var(--pink); background:#fff8f9;
+      border-radius: 0 16px 16px 0; color:#6e6570; margin-top:18px;
+    }
+    .quote p { margin:0; }
+    .portrait-row { display:grid; grid-template-columns: 190px 1fr; gap:22px; align-items:center; }
+    .portrait-row img { width:100%; aspect-ratio: 4/5; object-fit:cover; border-radius:17px; }
+    .music {
+      display:grid; grid-template-columns: 1fr 1fr; gap:24px; align-items:center;
+      background:linear-gradient(135deg,#d9edf4,#edf6f8 60%,#f8e9ed);
+    }
+    .music .disc {
+      width:150px; aspect-ratio:1; border-radius:50%; margin: 0 auto 14px;
+      background: radial-gradient(circle,#eaf5f8 0 9%,#6e9fb4 10% 12%,#244f63 13% 38%,#172f3b 39% 42%,#6e9fb4 43% 44%,#203e4d 45% 100%);
+      box-shadow:0 10px 25px #315c7030; animation: spin 12s linear infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    /* Hiệu ứng nốt nhạc rơi nhẹ nhàng */
+    .music-notes-layer {
+      position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+      z-index: 5; contain: layout paint;
+    }
+    .falling-note {
+      position: absolute; top: -36px; left: var(--x);
+      color: var(--note-color, #83aebe);
+      font-family: Georgia, serif; font-size: var(--size, 19px);
+      opacity: 0; text-shadow: 0 2px 8px rgba(90,140,160,.12);
+      animation: note-fall var(--duration, 11s) linear forwards;
+      will-change: transform, opacity;
+    }
+    @keyframes note-fall {
+      0% { transform: translate3d(0,-10px,0) rotate(-12deg); opacity: 0; }
+      12% { opacity: var(--note-opacity, .38); }
+      78% { opacity: var(--note-opacity, .38); }
+      100% { transform: translate3d(var(--drift, 28px), calc(100vh + 70px), 0) rotate(24deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .music-notes-layer { display: none; }
+      .music .disc { animation: none; }
+    }
+
+    .music iframe, .movie iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:16px; }
+    .movie {
+      display:grid; grid-template-columns: .85fr 1.15fr; gap:24px; align-items:center;
+      background:linear-gradient(135deg,#eaf5f8,#f4edf2 60%,#e4f1f5);
+    }
+    .movie-copy p { color:var(--muted); }
+    .movie-link {
+      display:inline-block; margin-top:8px; padding:10px 16px; border-radius:999px;
+      background:var(--deep); color:white; text-decoration:none; font-weight:600; font-size:.9rem;
+      transition:.2s ease;
+    }
+    .movie-link:hover { background:#24495c; transform:translateY(-2px); }
+    .music-toggle {
+      position: fixed; right: 22px; bottom: 22px; z-index: 30;
+      border: 1px solid rgba(255,255,255,.9); border-radius: 999px;
+      padding: 12px 18px; background: #315c70; color: white;
+      font: 600 .9rem "DM Sans", sans-serif; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(49,92,112,.25); transition: .2s ease;
+    }
+    .music-toggle:hover { transform: translateY(-2px); background: #24495c; }
+    .music-hint {
+      position: fixed; right: 22px; bottom: 76px; z-index: 30;
+      max-width: 270px; padding: 10px 14px; border-radius: 14px;
+      color: var(--deep); background: rgba(255,255,255,.95);
+      box-shadow: 0 6px 22px rgba(49,92,112,.14); font-size: .78rem;
+    }
+    .footer { text-align:center; color:var(--muted); padding:28px 10px 0; font-size:.82rem; }
+    .footer .stars { color:#8bb8c9; letter-spacing:.5em; }
+    @media(max-width:760px) {
+      .nav { align-items:flex-start; flex-direction:column; }
+      .hero,.two-col,.music,.movie { grid-template-columns:1fr; }
+      .hero { padding:24px; }
+      .hero-photo { width:min(100%,330px); }
+      .grid { grid-template-columns:1fr; }
+      .section { padding:23px; }
+      .portrait-row { grid-template-columns:120px 1fr; }
+    }
+    @media(max-width:420px) { .portrait-row { grid-template-columns:1fr; } .portrait-row img { max-width:220px; } }
+  </style>
+</head>
+<body>
+  <div class="music-notes-layer" id="music-notes-layer" aria-hidden="true"></div>
+  <header class="topbar">
+    <nav class="nav">
+      <div class="brand">WED ARCHIVE · PERSONAL PROFILE</div>
+      <div class="navlinks">
+        <a href="#about">Tổng quan</a><a href="#story">Câu chuyện</a>
+        <a href="#skills">Năng lực</a><a href="#dreams">Ước mơ</a>
+        <a href="#music">Âm nhạc</a><a href="#movie">Phim yêu thích</a>
+      </div>
+    </nav>
+  </header>
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Bật nhạc Đồng thoại">♫ Bật nhạc</button>
+  <div class="music-hint" id="music-hint">Nếu nhạc chưa tự phát, hãy nhấn “Bật nhạc” nhé! Một số trình duyệt cần thao tác này để cho phép phát âm thanh.</div>
+
+  <main class="wrap">
+    <section class="hero" id="about">
+      <div>
+        <div class="eyebrow">Character Profile · 01 / 08</div>
+        <h1>Nguyễn Xuân<br>Trúc</h1>
+        <p class="tagline">Một tâm hồn yêu nghệ thuật, thích kể chuyện và luôn muốn tự viết nên hành trình của riêng mình.</p>
+        <p>Xin chào! Mình là Xuân Trúc, hiện đang là học sinh trung học phổ thông. Mình yêu những câu chuyện được kể qua âm nhạc, điện ảnh và con chữ.</p>
+        <div class="pillrow">
+          <span class="pill">♈ Bạch Dương</span><span class="pill">🎬 Điện ảnh</span>
+          <span class="pill">♫ Âm nhạc</span><span class="pill">✎ Viết lách</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="avatar.webp" alt="Ảnh đại diện Nguyễn Xuân Trúc">
+        <div class="photo-note">A little frame of me · 2026</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">01</span><h2>Thông tin tổng quan</h2></div>
+      <div class="grid">
+        <div class="info"><small>Họ và tên</small><strong>Nguyễn Xuân Trúc</strong></div>
+        <div class="info"><small>Ngày sinh</small><strong>31/03/2009</strong></div>
+        <div class="info"><small>Khu vực sinh sống</small><strong>Bình Mỹ, An Giang</strong></div>
+        <div class="info"><small>Cung hoàng đạo</small><strong>Bạch Dương</strong></div>
+        <div class="info"><small>Giới tính</small><strong>Nữ</strong></div>
+        <div class="info"><small>Nghề nghiệp</small><strong>Học sinh</strong></div>
+        <div class="info"><small>Chiều cao</small><strong>160 cm</strong></div>
+        <div class="info"><small>Đặc điểm nhận dạng</small><strong>Kính cận gọng bạc</strong></div>
+        <div class="info"><small>Quê quán</small><strong>Bình Mỹ, An Giang</strong></div>
+        <div class="info"><small>Liên hệ</small><strong>0988 503 449</strong></div>
+      </div>
+      <div class="quote"><p>“Sinh ra và lớn lên tại Bình Mỹ, An Giang.”</p></div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="section-head"><span class="num">02</span><h2>Một chút về mình</h2></div>
+      <div class="portrait-row">
+        <img src="portrait.webp" alt="Ảnh chân dung Nguyễn Xuân Trúc đội mũ">
+        <div>
+          <p>Mình là người khá vui vẻ, hòa đồng, dễ kết bạn và thường mang năng lượng hoạt náo đến những cuộc trò chuyện. Mình có trách nhiệm với những điều đã nhận lời, nhưng đôi khi cũng khó tính, dễ cáu và hơi cọc cằn.</p>
+          <p>Mình yêu sự thoải mái, tự do và không thích bị gò bó bởi những khuôn phép quá mức. Mình sống tình cảm, thường lắng nghe cảm xúc của bản thân; đồng thời rất trân trọng những lý tưởng và mục tiêu mà mình đã lựa chọn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">03</span><h2>Học tập</h2></div>
+      <div class="two-col">
+        <div class="subcard"><h3>Hiện tại</h3><p>Đang theo học chương trình trung học phổ thông.</p></div>
+        <div class="subcard"><h3>Định hướng</h3><p>Dự định tiếp tục học lên đại học để trang bị thêm kiến thức và phát triển con đường mình yêu thích.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-head"><span class="num">04</span><h2>Năng lực & khả năng</h2></div>
+      <div class="two-col">
+        <div class="subcard">
+          <h3>Khả năng</h3>
+          <ul>
+            <li>Thích nghi nhanh với môi trường mới.</li>
+            <li>Xử lý tình huống linh hoạt.</li>
+            <li>Tự tin phát biểu trước đám đông.</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3>Năng lực</h3>
+          <ul>
+            <li>Làm việc nhóm.</li>
+            <li>Giải quyết tình huống.</li>
+            <li>Giao tiếp và thuyết phục.</li>
+            <li>Kiểm soát cảm xúc.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dreams">
+      <div class="section-head"><span class="num">05</span><h2>Mục tiêu & ước mơ</h2></div>
+      <p>Mình sinh ra và lớn lên trong một gia đình trung lưu bình thường, được chăm sóc và nuôi dạy bằng tình thương của mẹ. Vì vậy, đối với mình, việc phát triển bản thân và có thể chăm sóc những người thân yêu là điều quan trọng nhất.</p>
+      <p>Mình đề cao trách nhiệm với gia đình, với chính bản thân, cũng như với những ước mơ và lý tưởng đã đặt ra. Sau khi hoàn thành bậc trung học phổ thông, mình dự định học lên đại học để tiếp tục trang bị kiến thức và theo đuổi ước mơ nghệ thuật.</p>
+      <div class="quote"><p>Ước mơ của mình là trở thành nhà sản xuất và đạo diễn sân khấu, điện ảnh. Mình muốn tạo nên những tác phẩm có câu chuyện, cảm xúc và thế giới riêng.</p></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="num">06</span><h2>Sở thích & năng khiếu</h2></div>
+      <div class="two-col">
+        <div class="subcard"><h3>♡ Sở thích</h3><ul><li>Xem phim.</li><li>Nghe nhạc.</li></ul></div>
+        <div class="subcard"><h3>♫ Năng khiếu</h3><ul><li>Chơi nhạc cụ.</li><li>Sáng tác và viết lách.</li><li>Viết tiểu thuyết, truyện.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section music" id="music">
+      <div>
+        <div class="disc" aria-label="Đĩa than trang trí"></div>
+        <div class="eyebrow">Now playing · My little soundtrack</div>
+        <h2>Đồng thoại</h2>
+        <p><strong>童话 · Tónghuà</strong><br>Trình bày: Quang Lương (Michael Wong)</p>
+        <p>Một giai điệu dịu dàng cho góc nhỏ mang tên Xuân Trúc.</p>
+        <a href="https://www.youtube.com/watch?v=7oWjf8q_sH0" target="_blank" rel="noopener">Mở MV chính thức trên YouTube ↗</a>
+      </div>
+      <div>
+        <iframe id="song-player" src="https://www.youtube-nocookie.com/embed/7oWjf8q_sH0?autoplay=1&enablejsapi=1&playsinline=1"
+          title="Đồng thoại - Quang Lương (童话 Official Music Video)"
+          allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <small style="display:block;color:#688493;margin-top:8px">Nếu trình phát không hiển thị, hãy mở MV bằng liên kết bên trái.</small>
+      </div>
+    </section>
+
+    <section class="section movie" id="movie">
+      <div class="movie-copy">
+        <div class="eyebrow">My favorite movie · 07 / 08</div>
+        <h2>Bộ phim yêu thích</h2>
+        <p><strong>Korean BL Series – The Prosecutor's Proposal</strong></p>
+        <p>Một bộ phim nằm trong danh sách yêu thích của mình. Cùng xem trailer chính thức nhé!</p>
+        <a class="movie-link" href="https://youtu.be/xapCq6U68Uw?si=GBrd4sxu1b-rT2WE" target="_blank" rel="noopener">▶ Xem trailer trên YouTube</a>
+      </div>
+      <div>
+        <iframe src="https://www.youtube-nocookie.com/embed/xapCq6U68Uw"
+          title="Korean BL Series The Prosecutor's Proposal - Official Trailer"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <small style="display:block;color:#688493;margin-top:8px">Nếu video không phát trực tiếp, hãy nhấn nút “Xem trailer trên YouTube”.</small>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="stars">✦ · ✧ · ✦</div>
+      <p>NGUYỄN XUÂN TRÚC · WED ARCHIVE</p>
+      <p>“Every frame tells a story. Every melody keeps a memory.”</p>
+    </footer>
+  </main>
+  <script>
+    let songPlayer;
+    let isPlaying = false;
+    const musicButton = document.getElementById('music-toggle');
+    const musicHint = document.getElementById('music-hint');
+
+    function onYouTubeIframeAPIReady() {
+      songPlayer = new YT.Player('song-player', {
+        events: {
+          onReady: function (event) { event.target.playVideo(); },
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              musicButton.textContent = 'Ⅱ Tạm dừng nhạc';
+              musicButton.setAttribute('aria-label', 'Tạm dừng nhạc');
+              musicHint.style.display = 'none';
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              isPlaying = false;
+              musicButton.textContent = '♫ Bật nhạc';
+              musicButton.setAttribute('aria-label', 'Bật nhạc Đồng thoại');
+            }
+          }
+        }
+      });
+    }
+
+    musicButton.addEventListener('click', function () {
+      if (!songPlayer || typeof songPlayer.playVideo !== 'function') {
+        const frame = document.getElementById('song-player');
+        frame.contentWindow.postMessage(JSON.stringify({
+          event: 'command', func: isPlaying ? 'pauseVideo' : 'playVideo', args: []
+        }), '*');
+        return;
+      }
+      if (isPlaying) songPlayer.pauseVideo();
+      else songPlayer.playVideo();
+      musicHint.style.display = 'none';
+    });
+
+
+    // Rải vài nốt nhạc nhỏ, thưa và chậm để tạo cảm giác dịu mắt.
+    (function createFallingNotes() {
+      const layer = document.getElementById('music-notes-layer');
+      if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const symbols = ['♪', '♫', '♬'];
+      const colors = ['#83aebe', '#b5a9c8', '#d5aeb9'];
+      function addNote() {
+        if (document.hidden) return;
+        const note = document.createElement('span');
+        note.className = 'falling-note';
+        note.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        note.style.setProperty('--x', (4 + Math.random() * 92) + 'vw');
+        note.style.setProperty('--size', (15 + Math.random() * 10) + 'px');
+        note.style.setProperty('--duration', (10 + Math.random() * 5) + 's');
+        note.style.setProperty('--drift', (-24 + Math.random() * 48) + 'px');
+        note.style.setProperty('--note-color', colors[Math.floor(Math.random() * colors.length)]);
+        note.style.setProperty('--note-opacity', (0.22 + Math.random() * 0.16).toFixed(2));
+        layer.appendChild(note);
+        note.addEventListener('animationend', () => note.remove(), { once: true });
+      }
+      addNote();
+      window.setInterval(addNote, 1350);
+    })();
+
+    const youtubeApi = document.createElement('script');
+    youtubeApi.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(youtubeApi);
+  </script>
+</body>
+</html>
